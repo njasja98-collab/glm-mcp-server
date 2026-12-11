@@ -2,21 +2,23 @@
 
 Private MCP bridge for ChatGPT -> GLM.
 
-## Endpoints
+## MCP endpoint
 
-- MCP: `/mcp`
-- Health: `/health`
+`/mcp`
 
-## Render environment
+## Health
 
-Required:
-- `GLM_API_KEY`
+`/health`
 
-Defaults:
-- `GLM_BASE_URL=https://glm.claude-api.io/v1`
-- `GLM_MODEL=glm-5.3-flash`
+## Required Render environment variable
+
+`GLM_API_KEY`
+
+Do not commit the API key to this repository.
+
+Default API:
+- Base URL: `https://glm.claude-api.io/v1`
+- Model: `glm-5.3-flash`
 
 Tool:
 - `ask_glm(prompt, model?, system?)`
-
-Never commit the API key to GitHub.
