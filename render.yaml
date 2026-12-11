@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: glm-mcp-server
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: GLM_BASE_URL
+        value: https://glm.claude-api.io/v1
+      - key: GLM_MODEL
+        value: glm-5.3-flash
+      - key: GLM_API_KEY
+        sync: false
