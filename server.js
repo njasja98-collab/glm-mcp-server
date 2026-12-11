@@ -9,8 +9,7 @@ const GLM_API_KEY = process.env.GLM_API_KEY;
 const GLM_MODEL = process.env.GLM_MODEL || "glm-5.3-flash";
 
 if (!GLM_API_KEY) {
-  console.error("Missing required env var: GLM_API_KEY");
-  process.exit(1);
+  console.warn("GLM_API_KEY is not configured yet; /health will work but ask_glm will return an error.");
 }
 
 const handler = createMcpHandler(() => {
@@ -31,6 +30,13 @@ const handler = createMcpHandler(() => {
       })
     },
     async ({ prompt, model, system }) => {
+      if (!GLM_API_KEY) {
+        return {
+          isError: true,
+          content: [{ type: "text", text: "GLM_API_KEY is not configured on the server." }]
+        };
+      }
+
       const messages = [];
       if (system) messages.push({ role: "system", content: system });
       messages.push({ role: "user", content: prompt });
