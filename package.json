@@ -1,6 +1,6 @@
 {
   "name": "glm-mcp-server",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "type": "module",
   "engines": { "node": ">=22" },
@@ -8,8 +8,8 @@
     "start": "node server.js"
   },
   "dependencies": {
-    "@modelcontextprotocol/node": "^2.0.0",
-    "@modelcontextprotocol/server": "^2.0.0",
+    "@modelcontextprotocol/node": "^2.2.0",
+    "@modelcontextprotocol/server": "^2.2.0",
     "zod": "^4.1.0"
   }
 }
